@@ -1,0 +1,94 @@
+// Import order: variables → bootstrap-overrides → bootstrap → animations → globals
+
+// 1. Bootstrap functions (needed before variable overrides)
+@import 'bootstrap/scss/functions';
+
+// 2. Our palette variables
+@import 'variables';
+
+// 3. Bootstrap variable overrides (uses $sl-* vars)
+@import 'bootstrap-overrides';
+
+// 4. Full Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// 5. Custom animations
+@import 'animations';
+
+// 6. CSS custom properties (for SCSS module files)
+:root {
+  --sl-shadow-purple: #{$sl-shadow-purple};
+  --sl-dark-purple: #{$sl-dark-purple};
+  --sl-neon-blue: #{$sl-neon-blue};
+  --sl-blood-red: #{$sl-blood-red};
+  --sl-gold: #{$sl-gold};
+  --sl-dark-bg: #{$sl-dark-bg};
+  --sl-darker-bg: #{$sl-darker-bg};
+  --sl-card-bg: #{$sl-card-bg};
+  --sl-card-border: #{$sl-card-border};
+  --sl-text-primary: #{$sl-text-primary};
+  --sl-text-secondary: #{$sl-text-secondary};
+  --sl-success: #{$sl-success};
+  --sl-warning: #{$sl-warning};
+  --rank-e: #{$rank-e};
+  --rank-d: #{$rank-d};
+  --rank-c: #{$rank-c};
+  --rank-b: #{$rank-b};
+  --rank-a: #{$rank-a};
+  --rank-s: #{$rank-s};
+}
+
+// 7. Theme CSS custom properties for dynamic theming
+@import 'theme';
+
+// 8. Global styles
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--sl-dark-bg);
+  color: var(--sl-text-primary);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sl-darker-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sl-shadow-purple);
+  border-radius: 3px;
+}
+
+// Bootstrap dark theme fixes
+.table-responsive {
+  border-radius: var(--bs-border-radius);
+}
+
+.modal-backdrop {
+  background-color: #000;
+}
+
+// Main content area
+.main-content {
+  padding-top: 80px;
+  min-height: 100vh;
+}

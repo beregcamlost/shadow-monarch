@@ -1,0 +1,89 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 4px;
+  border: 1px solid currentcolor;
+  text-transform: uppercase;
+}
+
+.sm {
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  min-width: 28px;
+}
+
+.md {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  min-width: 34px;
+}
+
+.lg {
+  font-size: 1rem;
+  padding: 4px 12px;
+  min-width: 44px;
+}
+
+.rankE {
+  color: var(--rank-e);
+  background-color: rgba(158, 158, 158, 0.1);
+}
+
+.rankD {
+  color: var(--rank-d);
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+.rankC {
+  color: var(--rank-c);
+  background-color: rgba(33, 150, 243, 0.1);
+}
+
+.rankB {
+  color: var(--rank-b);
+  background-color: rgba(156, 39, 176, 0.15);
+}
+
+.rankA {
+  color: var(--rank-a);
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+.rankS {
+  color: var(--rank-s);
+  background-color: rgba(255, 215, 0, 0.1);
+  border-color: var(--rank-s);
+  animation: shimmer 2.5s linear infinite;
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 215, 0, 0.1) 0%,
+    rgba(255, 215, 0, 0.25) 50%,
+    rgba(255, 215, 0, 0.1) 100%
+  );
+  background-size: 200% auto;
+}
+
+.rankNational {
+  color: #fff;
+  background: linear-gradient(135deg, #ff6b6b22, #ffd93d22, #6bcb7722, #4d96ff22, #9b59b622);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #9b59b6);
+    z-index: -1;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}

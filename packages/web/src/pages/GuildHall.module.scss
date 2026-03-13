@@ -1,0 +1,246 @@
+.guildHall {
+  min-height: 100vh;
+  padding-top: 80px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.pageTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent-purple);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.titleIcon {
+  margin-right: 0.5rem;
+}
+
+// ─── Guild Cards ──────────────────────────────────────────────────────────────
+
+.guildCard {
+  background: var(--bg-card);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 12px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  height: 100%;
+
+  &:hover,
+  &:focus {
+    outline: none;
+    border-color: rgba(139, 92, 246, 0.7);
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+    transform: translateY(-2px);
+  }
+}
+
+.guildName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.masterName {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.statsRow {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.statBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  min-width: 60px;
+}
+
+.statBadgeLabel {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statBadgeVal {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.repBadge {
+  background: rgba(234, 179, 8, 0.1);
+  border-color: rgba(234, 179, 8, 0.3);
+
+  .statBadgeVal {
+    color: #f59e0b;
+  }
+}
+
+.viewDetails {
+  font-size: 0.75rem;
+  color: var(--accent-purple);
+  text-align: right;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+
+  .guildCard:hover & {
+    opacity: 1;
+  }
+}
+
+// ─── Leaderboard Bar Chart ────────────────────────────────────────────────────
+
+.leaderboard {
+  background: var(--bg-card);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.barChart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 2rem 1fr 1fr 3rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.barRank {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: right;
+}
+
+.barLabel {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barTrack {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.6s ease;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.barValue {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+// ─── Modal ────────────────────────────────────────────────────────────────────
+
+.modalContent {
+  background: var(--bg-card);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 12px;
+  color: var(--text-primary);
+}
+
+.modalTitle {
+  color: var(--accent-purple);
+  font-weight: 700;
+}
+
+.modalStat {
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.modalStatLabel {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.modalStatValue {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-purple);
+}
+
+.rosterTitle {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.rosterTable {
+  color: var(--text-primary);
+
+  thead th {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom-color: rgba(139, 92, 246, 0.2);
+    background: transparent;
+  }
+
+  tbody td {
+    border-color: rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+    font-size: 0.9rem;
+  }
+}
+
+.masterRow {
+  background: rgba(234, 179, 8, 0.08) !important;
+
+  td:first-child {
+    font-weight: 600;
+  }
+}
+
+.masterBadge {
+  font-size: 0.7rem;
+  color: #f59e0b;
+  font-weight: 600;
+}

@@ -1,0 +1,282 @@
+// Shadow Army — extra-dark atmospheric styling
+$darker-bg: #050508;
+$shadow-purple: #7c3aed;
+$glow-purple: #8b5cf6;
+
+.shadowArmy {
+  min-height: 100vh;
+  padding-top: 80px;
+  background: $darker-bg;
+  color: #e2d9f3;
+}
+
+// ─── Header ───────────────────────────────────────────────────────────────────
+
+.header {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba($glow-purple, 0.2);
+}
+
+.pageTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #a78bfa;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+.titleIcon {
+  margin-right: 0.5rem;
+}
+
+.extractBtn {
+  background: linear-gradient(135deg, $shadow-purple, #4c1d95);
+  border: 1px solid rgba($glow-purple, 0.5);
+  color: #e2d9f3;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.15s;
+  font-size: 0.9rem;
+
+  &:hover {
+    box-shadow: 0 0 16px rgba($glow-purple, 0.6);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ─── Rank Tier ────────────────────────────────────────────────────────────────
+
+.rankTier {
+  margin-bottom: 2.5rem;
+}
+
+.rankHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba($glow-purple, 0.15);
+}
+
+.rankCount {
+  font-size: 0.75rem;
+  color: rgba(226, 217, 243, 0.4);
+  font-style: italic;
+}
+
+// ─── Soldier Cards ────────────────────────────────────────────────────────────
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes shadowBurst {
+  0%   { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.8); }
+  50%  { box-shadow: 0 0 40px 20px rgba(139, 92, 246, 0.6); }
+  100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+}
+
+.soldierCard {
+  background: rgba(15, 10, 30, 0.85);
+  border: 1px solid rgba($glow-purple, 0.2);
+  border-radius: 12px;
+  padding: 1.25rem;
+  animation: bob 4s ease-in-out infinite;
+  transition: border-color 0.25s;
+  height: 100%;
+
+  // Stagger bob animation per nth-child
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{($i - 1) * 0.3}s;
+    }
+  }
+
+  &:hover {
+    border-color: rgba($glow-purple, 0.5);
+  }
+}
+
+.newCard {
+  animation: cardFadeIn 0.5s ease-out, shadowBurst 1s ease-out 0.3s;
+}
+
+.soldierHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.35rem;
+}
+
+.soldierName {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #c4b5fd;
+}
+
+.soldierLevel {
+  font-size: 0.8rem;
+  color: rgba(226, 217, 243, 0.5);
+  font-weight: 600;
+}
+
+.originalMonster {
+  font-size: 0.78rem;
+  color: rgba(226, 217, 243, 0.4);
+  font-style: italic;
+  margin-bottom: 0.85rem;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.statItem {
+  background: rgba($glow-purple, 0.08);
+  border: 1px solid rgba($glow-purple, 0.15);
+  border-radius: 6px;
+  padding: 0.35rem 0.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.statName {
+  font-size: 0.6rem;
+  color: rgba(226, 217, 243, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statVal {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #a78bfa;
+}
+
+// ─── Modal ────────────────────────────────────────────────────────────────────
+
+.modalContent {
+  background: #0a0514;
+  border: 1px solid rgba($glow-purple, 0.4);
+  border-radius: 12px;
+  color: #e2d9f3;
+}
+
+.modalTitle {
+  color: #a78bfa;
+  font-weight: 700;
+  text-shadow: 0 0 12px rgba(167, 139, 250, 0.4);
+}
+
+.formLabel {
+  font-size: 0.8rem;
+  color: rgba(226, 217, 243, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.formInput {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba($glow-purple, 0.3) !important;
+  color: #e2d9f3 !important;
+  border-radius: 8px !important;
+
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgba($glow-purple, 0.25) !important;
+    border-color: rgba($glow-purple, 0.6) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    outline: none;
+  }
+
+  option {
+    background: #0a0514;
+    color: #e2d9f3;
+  }
+}
+
+.cancelBtn {
+  background: transparent;
+  border: 1px solid rgba(226, 217, 243, 0.2);
+  color: rgba(226, 217, 243, 0.6);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+
+  &:hover {
+    border-color: rgba(226, 217, 243, 0.4);
+    color: #e2d9f3;
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: rgba(226, 217, 243, 0.5);
+  font-size: 1rem;
+}
+
+.emptySubtext {
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  color: rgba(226, 217, 243, 0.3);
+}
+
+.soldierType {
+  font-size: 0.78rem;
+  color: rgba(226, 217, 243, 0.4);
+  font-style: italic;
+  margin-bottom: 0.85rem;
+}
+
+.extractHint {
+  font-size: 0.85rem;
+  color: rgba(226, 217, 243, 0.5);
+  margin-bottom: 1.25rem;
+}
+
+.confirmBtn {
+  background: linear-gradient(135deg, $shadow-purple, #4c1d95);
+  border: 1px solid rgba($glow-purple, 0.5);
+  color: #e2d9f3;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 14px rgba($glow-purple, 0.5);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}

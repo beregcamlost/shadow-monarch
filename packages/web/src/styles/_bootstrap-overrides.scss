@@ -1,0 +1,69 @@
+// Bootstrap variable overrides — must be loaded before bootstrap/scss/bootstrap
+// Requires $sl-* variables to already be in scope
+
+// Body
+$body-bg: $sl-dark-bg;
+$body-color: $sl-text-primary;
+
+// Colors
+$primary: $sl-shadow-purple;
+$secondary: $sl-dark-purple;
+$success: $sl-success;
+$danger: $sl-blood-red;
+$warning: $sl-warning;
+$info: $sl-neon-blue;
+$dark: $sl-darker-bg;
+$light: $sl-text-primary;
+
+// Links
+$link-color: $sl-neon-blue;
+$link-hover-color: adjust-color($sl-neon-blue, $lightness: 10%);
+
+// Cards
+$card-bg: $sl-card-bg;
+$card-border-color: $sl-card-border;
+$card-color: $sl-text-primary;
+
+// Navbar
+$navbar-dark-color: rgba($sl-text-primary, 0.8);
+$navbar-dark-hover-color: $sl-text-primary;
+$navbar-dark-active-color: $sl-shadow-purple;
+$navbar-dark-brand-color: $sl-text-primary;
+$navbar-dark-brand-hover-color: $sl-shadow-purple;
+$navbar-dark-toggler-border-color: rgba($sl-shadow-purple, 0.5);
+
+// Table
+$table-color: $sl-text-primary;
+$table-bg: $sl-card-bg;
+$table-border-color: $sl-card-border;
+$table-hover-bg: rgba($sl-shadow-purple, 0.1);
+$table-striped-bg: rgba(255, 255, 255, 0.025);
+
+// Modals
+$modal-content-bg: $sl-card-bg;
+$modal-content-border-color: $sl-card-border;
+$modal-header-border-color: $sl-card-border;
+$modal-footer-border-color: $sl-card-border;
+$modal-backdrop-opacity: 0.8;
+
+// Forms
+$input-bg: adjust-color($sl-card-bg, $lightness: -3%);
+$input-color: $sl-text-primary;
+$input-border-color: $sl-card-border;
+$input-placeholder-color: $sl-text-secondary;
+$input-focus-bg: $sl-card-bg;
+$input-focus-border-color: $sl-shadow-purple;
+$input-focus-color: $sl-text-primary;
+$form-select-bg: $input-bg;
+$form-select-color: $sl-text-primary;
+$form-select-border-color: $sl-card-border;
+
+// Badges
+$badge-font-size: 0.75em;
+$badge-border-radius: 4px;
+
+// Borders & Radii
+$border-radius: 8px;
+$border-radius-lg: 12px;
+$border-radius-sm: 4px;
+$border-color: $sl-card-border;

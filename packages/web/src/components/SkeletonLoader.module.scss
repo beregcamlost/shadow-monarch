@@ -1,0 +1,23 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.line {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--sl-card-bg) 25%,
+    rgba(123, 47, 242, 0.08) 50%,
+    var(--sl-card-bg) 75%
+  );
+  background-size: 400px 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}

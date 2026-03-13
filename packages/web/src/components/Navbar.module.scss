@@ -1,0 +1,92 @@
+.navbar {
+  background: rgba(5, 5, 8, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sl-card-border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0.75rem 1.5rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sl-text-primary) !important;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--sl-shadow-purple) !important;
+  }
+}
+
+.navLink {
+  color: var(--sl-text-secondary) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+  border-radius: 6px;
+  transition: color 0.2s, background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  position: relative;
+
+  &:hover {
+    color: var(--sl-text-primary) !important;
+    background-color: rgba(123, 47, 242, 0.1);
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 1rem;
+    right: 1rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sl-shadow-purple), var(--sl-neon-blue));
+    border-radius: 1px;
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+}
+
+.active {
+  color: var(--sl-text-primary) !important;
+  background-color: rgba(123, 47, 242, 0.15);
+
+  &::after {
+    transform: scaleX(1);
+  }
+}
+
+.icon {
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.themeToggle {
+  background: rgba(123, 47, 242, 0.12);
+  border: 1px solid rgba(123, 47, 242, 0.3);
+  color: var(--sl-text-secondary);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+  font-size: 0.95rem;
+
+  &:hover {
+    background: rgba(123, 47, 242, 0.25);
+    border-color: rgba(123, 47, 242, 0.6);
+    color: var(--sl-text-primary);
+    box-shadow: 0 0 10px rgba(123, 47, 242, 0.3);
+  }
+}

@@ -1,0 +1,50 @@
+// ─── CSS Custom Properties for Dynamic Theming ──────────────────────────────
+// Imported by main.scss AFTER _variables.scss, so $sl-* vars are available.
+// Components reference var(--bg-primary) etc. so toggling data-theme is instant.
+
+:root,
+:root[data-theme='dark'] {
+  --bg-primary: #{$sl-dark-bg};
+  --bg-secondary: #{$sl-darker-bg};
+  --bg-card: #{$sl-card-bg};
+  --border-color: #{$sl-card-border};
+  --text-primary: #{$sl-text-primary};
+  --text-muted: #{$sl-text-secondary};
+  --accent-purple: #{$sl-shadow-purple};
+  --accent-blue: #{$sl-neon-blue};
+  --accent-gold: #{$sl-gold};
+}
+
+:root[data-theme='light'] {
+  --bg-primary: #f5f5fa;
+  --bg-secondary: #ebebf5;
+  --bg-card: #ffffff;
+  --border-color: #dddde8;
+  --text-primary: #1a1a2e;
+  --text-muted: #6b6b88;
+  --accent-purple: #{$sl-shadow-purple};
+  --accent-blue: #0098be;
+  --accent-gold: #c8860a;
+}
+
+// Apply theme to body background/color
+:root[data-theme='light'] body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+// Page fade-in transition (shared across all pages)
+.page-fade-in {
+  animation: pageFadeIn 0.35s ease-out both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
